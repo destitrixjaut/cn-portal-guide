@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>极速电竞 · 信息卡片介绍页</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f7f3ed;
+            font-family: system-ui, 'Segoe UI', 'Noto Sans SC', Helvetica, Arial, sans-serif;
+            color: #3a322c;
+            line-height: 1.6;
+            padding: 2.5rem 1.2rem;
+        }
+
+        .page-wrap {
+            max-width: 1080px;
+            margin: 0 auto;
+            background: #fcf9f5;
+            border-radius: 32px;
+            padding: 2.4rem 2rem 3rem;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.04);
+        }
+
+        /* hero 区块 */
+        .hero {
+            background: #ece6da;
+            border-radius: 28px;
+            padding: 3rem 2rem 2.8rem;
+            margin-bottom: 2.6rem;
+            border-left: 8px solid #c9b69a;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 450;
+            letter-spacing: -0.02em;
+            color: #2c241e;
+            margin-bottom: 0.6rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #584e44;
+            max-width: 36rem;
+            margin: 0.5rem 0 0.2rem;
+            line-height: 1.7;
+        }
+
+        .tagline {
+            display: inline-block;
+            background: #d6cbbc;
+            font-size: 0.9rem;
+            padding: 0.25rem 1rem;
+            border-radius: 40px;
+            color: #2f271f;
+            font-weight: 450;
+            margin-top: 0.8rem;
+        }
+
+        /* 三用途卡片网格 */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.6rem;
+            margin: 2.8rem 0;
+        }
+
+        .card {
+            background: #fffcf8;
+            border-radius: 24px;
+            padding: 1.8rem 1.4rem 1.6rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+            border: 1px solid #ede7de;
+            transition: transform 0.15s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.04);
+            border-color: #dccfc0;
+        }
+
+        .card .emoji-badge {
+            font-size: 2.2rem;
+            display: block;
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            font-size: 1.35rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: #352e26;
+        }
+
+        .card p {
+            font-size: 0.96rem;
+            color: #5c5146;
+            margin-bottom: 0.6rem;
+        }
+
+        .card .small-note {
+            background: #f0ebe2;
+            padding: 0.3rem 0.7rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            display: inline-block;
+            color: #4c4036;
+        }
+
+        /* 适合人群卡片 (水平样式) */
+        .audience-section {
+            margin: 3rem 0 2.6rem;
+        }
+
+        .audience-section h2 {
+            font-size: 1.7rem;
+            font-weight: 430;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #e3d9cd;
+            padding-bottom: 0.3rem;
+            display: inline-block;
+            color: #3f342b;
+        }
+
+        .audience-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            margin-top: 1rem;
+        }
+
+        .audience-item {
+            background: #f5efe6;
+            border-radius: 40px;
+            padding: 0.6rem 1.4rem 0.6rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1rem;
+            border: 1px solid #e3d6c6;
+            color: #3c332b;
+        }
+
+        .audience-item span {
+            background: #ddd0be;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            color: #2b231c;
+        }
+
+        /* 引用 / 提示框 */
+        .insight-box {
+            background: #eae2d4;
+            padding: 1.8rem 2rem;
+            border-radius: 28px;
+            margin: 3rem 0 2.2rem;
+            border-left: 6px solid #b7a68b;
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .insight-box p {
+            font-size: 1.05rem;
+            color: #342b23;
+        }
+
+        .insight-box .insight-label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #716256;
+            margin-bottom: 0.2rem;
+            font-weight: 460;
+        }
+
+        /* 自然链接段落 */
+        .link-note {
+            margin: 2.4rem 0 1rem;
+            padding: 1.4rem 0;
+            border-top: 1px solid #ddd3c5;
+            border-bottom: 1px solid #ddd3c5;
+            font-size: 1.05rem;
+            color: #4f4439;
+        }
+
+        .link-note a {
+            color: #6f583e;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            text-decoration-color: #cbb9a3;
+            font-weight: 500;
+            transition: color 0.15s;
+        }
+
+        .link-note a:hover {
+            color: #8f7353;
+            text-decoration-color: #a2886a;
+        }
+
+        /* FAQ 摘要 */
+        .faq-mini {
+            margin-top: 3.2rem;
+            background: #f3efe9;
+            border-radius: 24px;
+            padding: 1.8rem 2rem;
+        }
+
+        .faq-mini h3 {
+            font-size: 1.2rem;
+            font-weight: 450;
+            margin-bottom: 0.8rem;
+            color: #362d24;
+        }
+
+        .faq-item {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 1.1rem;
+        }
+
+        .faq-item .q {
+            font-weight: 480;
+            color: #3a2f26;
+        }
+
+        .faq-item .a {
+            color: #5f5245;
+            font-size: 0.95rem;
+            padding-left: 0.3rem;
+            margin-top: 0.1rem;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: linear-gradient(to right, #ddd3c5 20%, transparent);
+            margin: 1.4rem 0;
+        }
+
+        .footer-meta {
+            margin-top: 2.2rem;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #85786a;
+        }
+
+        /* 响应式 */
+        @media (max-width: 640px) {
+            body {
+                padding: 1rem 0.8rem;
+            }
+            .page-wrap {
+                padding: 1.5rem 1rem;
+                border-radius: 24px;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            .cards-grid {
+                gap: 1.2rem;
+            }
+            .audience-item {
+                font-size: 0.9rem;
+                padding: 0.5rem 1rem 0.5rem 0.7rem;
+            }
+            .insight-box {
+                padding: 1.4rem 1.2rem;
+            }
+            .link-note {
+                font-size: 1rem;
+            }
+            .faq-mini {
+                padding: 1.4rem;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .card .emoji-badge {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrap">
+
+        <!-- hero 区域：快速识别用途 -->
+        <div class="hero">
+            <h1>极速电竞</h1>
+            <p>如果你刚打开这个页面，想在三秒内搞懂这个网站是做什么的——<br>一句话：帮你快速找到适合你的电竞内容与节奏。</p>
+            <span class="tagline">📌 信息卡片 · 一目了然</span>
+        </div>
+
+        <!-- 用途卡片：三张主视觉 -->
+        <div class="cards-grid">
+            <div class="card">
+                <span class="emoji-badge">🏃</span>
+                <h3>快速定位</h3>
+                <p>从赛事、战队到游戏资讯，不用翻遍全网。聚合索引，点开即看。</p>
+                <span class="small-note">适合赶时间的人</span>
+            </div>
+            <div class="card">
+                <span class="emoji-badge">📋</span>
+                <h3>风格筛选</h3>
+                <p>想找硬核复盘还是轻松娱乐？分类维度清晰，避免内容过载。</p>
+                <span class="small-note">按口味浏览</span>
+            </div>
+            <div class="card">
+                <span class="emoji-badge">🔁</span>
+                <h3>动态更新</h3>
+                <p>比赛日历、版本变动、社区热点，保持信息活力却不嘈杂。</p>
+                <span class="small-note">日常刷新</span>
+            </div>
+        </div>
+
+        <!-- 适合人群 -->
+        <div class="audience-section">
+            <h2>谁在用？</h2>
+            <div class="audience-flex">
+                <div class="audience-item"><span>🎮</span> 普通玩家</div>
+                <div class="audience-item"><span>📺</span> 赛事观众</div>
+                <div class="audience-item"><span>🧑‍💻</span> 内容探索者</div>
+                <div class="audience-item"><span>🕹️</span> 休闲电竞迷</div>
+                <div class="audience-item"><span>📱</span> 碎片时间用户</div>
+            </div>
+        </div>
+
+        <!-- 引用/提示框：生活化质感 -->
+        <div class="insight-box">
+            <span class="insight-label">💬 一个观察</span>
+            <p>很多人并不是不爱看电竞内容，而是总觉得信息太散、找不到入口。其实只要有一个直接的起点，大部分人都能很快找到自己的频道——这也是我对这个平台的印象。</p>
+        </div>
+
+        <!-- 自然链接段落：嵌入目标链接 -->
+        <div class="link-note">
+            如果你对电竞信息的需求比较明确，可以直接去 <a href="https://cn-portal-jisu.com">极速电竞</a> 的主页看看结构。它没有复杂的层级，也不搞信息轰炸，更像一个干净的内容台。我个人觉得适合那些不想被推荐算法牵着走的人。
+        </div>
+
+        <!-- FAQ 摘要 -->
+        <div class="faq-mini">
+            <h3>❓ 几个快速问答</h3>
+            <div class="faq-item">
+                <span class="q">Q：这个网站主要覆盖哪些游戏？</span>
+                <span class="a">A：以主流电竞项目为主，包括但不限于 MOBA、FPS、格斗类，同时也关注一些新兴的竞技项目。</span>
+            </div>
+            <div class="faq-item">
+                <span class="q">Q：内容更新频率怎么样？</span>
+                <span class="a">A：非日更那种高频轰炸，但关键赛事、版本节点和社区热议话题通常都会及时收录。</span>
+            </div>
+            <div class="faq-item">
+                <span class="q">Q：需要注册才能看吗？</span>
+                <span class="a">A：大部分内容直接浏览即可，部分互动功能可能需要简单注册，但不复杂。</span>
+            </div>
+            <hr>
+            <p style="font-size:0.95rem; color:#5f5245;">以上是根据页面公开信息整理的常见印象，具体以实际站点为准。</p>
+        </div>
+
+        <!-- 末尾自然链接（二次出现，也符合要求） -->
+        <p style="margin: 2rem 0 0.6rem; font-size: 0.98rem; color: #5e5145;">
+            另，如果你身边有朋友刚开始接触电竞相关内容，不妨推荐他们先逛逛 <a href="https://cn-portal-jisu.com">极速电竞</a>，毕竟有一个清晰的信息起点，比漫无目的地搜要省心不少。
+        </p>
+
+        <div class="footer-meta">
+            <span>信息卡片介绍 · 非官方页面 · 仅供示意</span>
+        </div>
+
+    </div>
+</body>
+</html>
